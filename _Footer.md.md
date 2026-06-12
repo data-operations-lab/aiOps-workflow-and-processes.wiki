@@ -1,6 +1,3 @@
-
-
-
 ## License
 
 Copyright (c) 2026 Misty Collins
