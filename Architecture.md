@@ -7,7 +7,7 @@
 # Architecture
 
 The pipeline is split into discrete stages so each component can be tested, swapped, or extended independently.
-
+┌─────────────────┐ │ Source DB │ │ (SQL Server) │ └────────┬────────┘ │ ▼ ┌─────────────────┐ │ schema_export │ → DDL + type conversion (MSSQL → PostgreSQL) └────────┬────────┘ │ ▼ ┌─────────────────┐ │ etl_core │ → Extract, transform, load with retry logic └────────┬────────┘ │ ▼ ┌─────────────────┐ │ cloud_targets │ → Connection factory for AlloyDB / Azure SQL / Aurora └────────┬────────┘ │ ▼ ┌─────────────────┐ │ migrate │ → Orchestrates the full pipeline └────────┬────────┘ │ ▼ ┌─────────────────┐ │ validate │ → Row counts + checksums └─────────────────┘
 
 ## Scripts Overview
 
